@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Filename</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-black text-white">
+    <a href="/" class="text-green-500 font-semibold text-xl active:text-red-500">go to Homepage</a>
+    <div class="flex items-center justify-center mt-5">
+            <form action="/rename" method="post">
+                <input 
+                    type="text"
+                    class="block bg-[#555] py-1 px-2 mb-2 text-white rounded-md outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Old File Name" 
+                    value="<%= name %>" 
+                    name="old">
+                <input 
+                    type="text"
+                    class="block bg-[#555] py-1 px-2 mb-2 text-white rounded-md outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="New File Name" 
+                    name="new">
+                <input type="submit" value="rename"
+                    class="bg-blue-400 px-2 py-1 w-full rounded-md active:bg-blue-200 focus:scale-95">
+            </form>
+        </div>
+</body>
+</html>

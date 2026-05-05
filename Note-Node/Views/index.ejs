@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-black text-white">
+    <section>
+        <!-- Add Task Form -->
+         <h1 class="text-3xl text-center font-semibold mt-5">Task File Generator</h1>
+         <div class="flex items-center justify-center mt-5">
+            <form action="/create" method="post">
+                <input 
+                type="text" 
+                class="block bg-[#555] py-1 px-2 mb-2 text-white rounded-md outline-none focus:ring-2 focus:ring-blue-500" 
+                placeholder="title"
+                name="title" />
+
+                <input 
+                type="text" 
+                class="block bg-[#555] py-1 px-2 mb-2 text-white rounded-md outline-none focus:ring-2 focus:ring-blue-500" 
+                placeholder="tasks.."
+                name="task" />
+
+                <input 
+                type="submit"
+                value="Add Task"
+                class="bg-orange-400 px-2 py-1 w-full rounded-md active:bg-orange-200 focus:scale-95" />
+            </form>
+         </div>
+
+         <!-- Task File Card -->
+          <div class="flex justify-center mt-10 flex-wrap gap-4">
+
+            <% data.forEach((val)=>{ %>
+
+
+            <div class="w-1/4 p-4 bg-[#222] border-green-700 rounded-xl">
+                <h1 class="text-center font-semibold my-4 text-2xl"><%= val %></h1>
+                <div class="flex items-center justify-between">
+                    <a class="text-blue-500 active:text-red-500" href="/files/<%= val %>">Open File</a>
+                    <a class="text-gray-400 active:text-white" href="/edit/<%= val %>">Edit File Name</a>
+                </div>
+            </div>
+            <% }) %>
+
+          </div>
+    </section>
+    
+</body>
+</html>
